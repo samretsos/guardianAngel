@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head>
+<script>
+try { window.localStorage.getItem('x') } catch (e) {
+ const store = new Map(); const shim = { getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>{store.set(k,String(v))},removeItem:k=>{store.delete(k)},clear:()=>{store.clear()},key:i=>Array.from(store.keys())[i]??null,get length(){return store.size} };
+ Object.defineProperty(window,'localStorage',{value:shim,configurable:true});
+}
+</script>
+<style>
+html,body{margin:0;padding:0;height:auto;min-height:0}body{font-family:var(--font-family);color:var(--figma-color-text);background:var(--figma-color-bg)}
+.intro{text-align:center;padding:16px 12px 0}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--figma-color-text-secondary);font-weight:600}.intro h2{font-size:21px;margin:5px 0 4px;font-weight:650;letter-spacing:-.6px}.intro p{font-size:11px;color:var(--figma-color-text-secondary);margin:0}
+.stage{position:relative;margin:12px 12px 0;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#41435f 0%,#292b42 53%,#1e2033 100%);height:284px;color:#f4d8e9;border:1px solid #65627c;user-select:none}
+.stage:before,.stage:after{position:absolute;font-size:17px;color:#e48dad;content:'✦';top:61px;left:24px}.stage:after{left:auto;right:22px;top:145px;font-size:12px}
+#mercy{width:100%;height:246px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 75%}#mercy:focus-visible{outline:2px solid var(--figma-color-bg-brand);outline-offset:-4px;border-radius:20px}.character{animation:float 3s ease-in-out infinite;transform-origin:140px 160px}.reaction .character{animation:boop .4s ease-in-out}.squish{display:none}.reaction .squish{display:block}.reaction .normal{display:none}.reaction .blush{opacity:.9}.blush{opacity:.45;transition:opacity .15s}.speech{box-sizing:border-box;font-size:11px;position:absolute;bottom:12px;left:0;right:0;width:100%;padding:0 12px;line-height:16px;min-height:32px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;pointer-events:none}.caption{text-align:center;font-size:10px;color:var(--figma-color-text-secondary);margin:10px 12px 14px}.heart{position:absolute;pointer-events:none;font-size:17px;color:#ff769f;animation:heart .8s ease-out forwards;z-index:3}.status{font-size:11px}.companion-heart{fill:#ff8fbc;stroke:#ffd8e9;stroke-width:1.5}.reaction .companion-heart{fill:#ffb4d2;filter:drop-shadow(0 0 5px #ff6da5)}.heart{line-height:1;transform-origin:center;will-change:transform,opacity}
+@keyframes float{50%{transform:translateY(-5px)}}@keyframes boop{0%,100%{transform:translateY(0)}35%{transform:translateY(5px) scale(1.06,.92)}70%{transform:translateY(-8px) scale(.97,1.03)}}@keyframes heart{from{opacity:1;transform:translate(-50%,-50%) scale(.65)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--turn)) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.character,.reaction .character{animation:none}.heart{display:none}}
+</style></head><body>
+<div id="plugin-root">
+<fig-content>
+ <div class="intro"><div class="eyebrow">YOUR LITTLE FALLEN ANGEL</div><h2>Pocket Mercy</h2><p>A darker angel. The same little guardian.</p></div>
+ <div class="stage" id="stage">
+ <svg id="mercy" viewBox="0 0 280 260" role="button" tabindex="0" aria-label="Poke chibi Mercy and make her smile with a squished face">
+ <title>Fallen Angel chibi Mercy: white bob, silver winged crown, dark armor, red gems, pink energy wings and her Caduceus Staff</title>
+ <defs>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f3ff"/><stop offset=".35" stop-color="#b9c5db"/><stop offset=".6" stop-color="#6e7898"/><stop offset=".85" stop-color="#c6bedb"/><stop offset="1" stop-color="#677590"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#c4d5e3"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#f0f6fa"/><stop offset="1" stop-color="#a6bdce"/></linearGradient>
+ <linearGradient id="energy" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#ff285c"/><stop offset="1" stop-color="#fba2d9" stop-opacity=".35"/></linearGradient>
+ <radialGradient id="ruby"><stop stop-color="#fff0f0"/><stop offset=".3" stop-color="#ff506d"/><stop offset=".7" stop-color="#ed1648"/><stop offset="1" stop-color="#8c1740"/></radialGradient>
+ <g id="wing" stroke-linejoin="round">
+ <path d="M104 157Q78 115 18 91Q33 129 60 143L28 132Q40 159 73 170L42 168Q61 191 105 191Z" fill="url(#energy)" stroke="#f684bb" stroke-width="1.2"/>
+ <path d="M105 159Q79 111 18 85Q29 112 62 129Q39 119 27 120Q41 145 76 154Q52 148 39 152Q57 174 87 178Q67 178 57 184Q81 198 109 189L117 168Z" fill="#444c65" stroke="#a8b5d1" stroke-width="2"/>
+ <path d="M103 158Q80 128 42 109M103 173Q79 158 54 157M107 185L77 184" fill="none" stroke="#a89abe" stroke-width="2"/>
+ <path d="M92 151L107 147L119 165L108 179L94 173Z" fill="url(#silver)" stroke="#414c65" stroke-width="2"/>
+ <path d="M102 155L111 164L106 172L100 165Z" fill="url(#ruby)" stroke="#6c2858"/>
+ <path d="M25 107L92 176M37 147L97 186M50 176L104 195" stroke="#ff9bc9" stroke-width="1" opacity=".5"/>
+ </g></defs>
+ <ellipse cx="140" cy="240" rx="53" ry="6" fill="#11121f" opacity=".4"/>
+ <g class="character" stroke="#43485f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#wing"/><use href="#wing" transform="translate(280 0) scale(-1 1)"/>
+ <!-- A little companion heart, balanced opposite the staff -->
+ <path class="companion-heart" d="M67 89C55 79 49 91 56 98L67 108L78 98C85 91 79 79 67 89Z"/>
+ <!-- Caduceus Staff: silver split-wing head, ruby healing core and dark grip -->
+ <g aria-label="Caduceus Staff" stroke-linejoin="round">
+ <path d="M199 164L199 235" fill="none" stroke="#222838" stroke-width="8"/>
+ <path d="M199 164L199 235" fill="none" stroke="url(#silver)" stroke-width="4"/>
+ <path d="M199 179L199 202" fill="none" stroke="#42475f" stroke-width="6"/>
+ <path d="M199 183L199 198" fill="none" stroke="#f481b4" stroke-width="1.5"/>
+ <path d="M199 170L186 158L183 137L192 143L195 155L199 159L203 155L206 143L215 137L212 158Z" fill="url(#silver)" stroke="#8493b1"/>
+ <path d="M199 143L205 154L199 163L193 154Z" fill="url(#ruby)" stroke="#ffb0d3" stroke-width="1.5"/>
+ <path d="M187 143L190 156L196 163M211 143L208 156L202 163" fill="none" stroke="#f2eaff" stroke-width="1.3"/>
+ <path d="M196 230L202 230L199 240Z" fill="#ed719c" stroke="#939cbb" stroke-width="1.5"/>
+ </g>
+ <!-- Dark armored legs, asymmetrical drapes and crimson thorns -->
+ <path d="M121 201L120 230L114 238Q122 243 134 236L138 204M144 204L147 237Q159 243 165 237L158 229L158 201" fill="#343847"/>
+ <path d="M115 231L127 228L134 232M148 230L161 232L166 236" fill="none" stroke="#a6adc8"/>
+ <path d="M117 213L135 220L118 225L127 214M146 218L160 224L148 227L156 215" fill="none" stroke="#c82c53" stroke-width="2.5"/>
+ <path d="M119 172Q140 161 161 172L173 212L158 207L154 225L141 211L119 237L110 221Z" fill="#343746"/>
+ <path d="M119 191L110 221L118 215L119 230L132 206M160 190L169 218L157 208L153 220L148 205" fill="url(#silver)" stroke="#7e8aab"/>
+ <path d="M121 201L118 222L129 209M158 201L162 212L151 207" fill="#8c304f" stroke="none"/>
+ <path d="M121 165Q140 154 159 165L158 188L148 205L140 212L130 201L122 187Z" fill="#343b4e" stroke="#a3aecb"/>
+ <path d="M122 167L140 180L158 167L152 188L140 203L128 188Z" fill="url(#silver)"/>
+ <path d="M130 169L140 180L150 169L140 194Z" fill="#e1cfe7" stroke="#735b81"/>
+ <path d="M134 163L140 171L146 163L140 158Z" fill="url(#ruby)"/>
+ <path d="M118 166Q106 159 102 181L110 190L123 173M162 166Q174 159 178 181L170 190L157 173" fill="#777b9a" stroke="#bac5dd"/>
+ <path d="M106 180L101 195Q103 202 111 197L117 182M174 180L180 195Q178 202 170 197L163 182" fill="#414456"/>
+ <path d="M100 186L115 191L100 195L109 184M166 191L180 185L176 197L164 186" fill="#aa244c" stroke="#ec4268" stroke-width="1.4"/>
+ <path d="M176 189Q186 194 196 190" fill="none" stroke="#414456" stroke-width="8"/>
+ <path d="M194 187Q201 184 203 189L203 194Q199 199 194 194Z" fill="#d6cbe3" stroke="#8b87a3" stroke-width="1.5"/>
+ <path d="M128 157L140 166L152 157L150 148L130 148Z" fill="#3b4055" stroke="#c3cbe0"/>
+ <!-- White chin-length bob, no ponytail -->
+ <path d="M90 110Q81 70 109 58Q139 42 172 58Q198 72 191 115L197 157L179 156L172 147L107 151L100 158L83 155Z" fill="url(#hair)" stroke="#9aaac3"/>
+ <path d="M94 104Q106 78 140 78Q177 78 186 107L182 134Q174 159 140 163Q106 161 97 137Z" fill="#d6cbe3" stroke="#8b87a3"/>
+ <path d="M99 111Q87 121 95 149L106 145M181 109Q194 126 184 150L175 145" fill="url(#hair)" stroke="#aebcd1"/>
+ <!-- Center part and curled forelock -->
+ <path d="M89 114Q85 72 113 60Q132 51 141 58Q154 50 173 64Q194 78 188 115L175 105Q174 80 151 71Q151 95 132 94Q119 89 130 80Q128 88 137 85Q142 77 137 66Q111 71 105 104Z" fill="url(#hair)" stroke="#aebcd1"/>
+ <path d="M111 72Q120 62 132 62M161 66Q176 75 179 90M94 119L91 146M185 123L189 148" fill="none" stroke="#fff" stroke-width="3"/>
+ <!-- Tall silver winged crown -->
+ <g fill="url(#silver)" stroke="#7886a5" stroke-width="1.6">
+ <path d="M101 73L87 55L80 25L73 47L49 60L69 59L57 70L79 64L72 78L91 68L97 81Z"/>
+ <path d="M179 73L193 55L200 25L207 47L231 60L211 59L223 70L201 64L208 78L189 68L183 81Z"/>
+ <path d="M101 67L105 24L115 51L122 59L109 72M179 67L175 24L165 51L158 59L171 72"/>
+ </g>
+ <path d="M79 43L82 55L69 60M201 43L198 55L211 60M106 37L110 56M174 37L170 56" fill="none" stroke="#f3f1ff" stroke-width="2"/>
+ <path d="M89 68L96 71L92 77L86 73M191 68L184 71L188 77L194 73" fill="#eb315a" stroke="none"/>
+ <!-- Cheeks and click expression -->
+ <g class="blush" fill="#d17fa8" stroke="none"><ellipse cx="111" cy="138" rx="10" ry="5"/><ellipse cx="169" cy="138" rx="10" ry="5"/></g>
+ <g class="normal"><path d="M109 117Q117 111 125 117M155 117Q163 111 171 117" fill="none" stroke="#4a3d60" stroke-width="3"/>
+ <g fill="#e8e9f0" stroke="#56475e"><ellipse cx="118" cy="125" rx="6" ry="8"/><ellipse cx="162" cy="125" rx="6" ry="8"/></g><g fill="#b1a6c4" stroke="none"><ellipse cx="118" cy="126" rx="2.5" ry="5"/><ellipse cx="162" cy="126" rx="2.5" ry="5"/></g><g fill="white" stroke="none"><circle cx="120" cy="122" r="2"/><circle cx="164" cy="122" r="2"/></g><path d="M134 145Q140 149 146 145" fill="none" stroke="#745476"/></g>
+ <g class="squish" fill="none" stroke="#52415e" stroke-width="3.5"><path d="M111 118L123 126L111 134M169 118L157 126L169 134"/><circle cx="140" cy="143" r="1.8" fill="#52415e" stroke="none"/></g>
+ </g></svg>
+ <div class="speech" id="speech" aria-live="polite">Angel at your shoulder! ♡</div>
+ </div>
+ <div class="caption">Unofficial fan-made companion · Overwatch</div>
+</fig-content>
+<fig-footer sticky><label id="status" class="status" aria-live="polite">Ready for a poke</label><fig-button id="poke">Poke Mercy</fig-button></fig-footer>
+</div>
+<script>
+const stage=document.getElementById('stage'), mercy=document.getElementById('mercy'), speech=document.getElementById('speech'), status=document.getElementById('status');
+const lines = ["Angel at your shoulder!", "Checking in.", "Here to help.", "I am here to support.", "Right by you.", "You called?", "An deiner Seite!"];
+let timer, cycleTimer, count=0, lineIndex=0;
+function showLine(){
+ speech.textContent=lines[lineIndex]+' ♡';
+ speech.title=lineIndex===6?'At your side!':'';
+}
+function scheduleLine(){
+ clearTimeout(cycleTimer);
+ cycleTimer=setTimeout(()=>{
+  lineIndex=(lineIndex+1)%lines.length;
+  showLine(); scheduleLine();
+ },4200);
+}
+function poke(){
+ count++; clearTimeout(timer); clearTimeout(cycleTimer);
+ stage.classList.remove('reaction'); void stage.offsetWidth; stage.classList.add('reaction');
+ speech.textContent='>.< ♡'; speech.title='';
+ status.textContent=count===1?'1 little poke':count+' little pokes';
+ // Keep bursts bounded even when she gets lots of love very quickly.
+ const previous=stage.querySelectorAll('.heart');
+ for(let i=0;i<previous.length;i++) previous[i].remove();
+ const svgBox=mercy.getBoundingClientRect(), stageBox=stage.getBoundingClientRect();
+ const centerX=svgBox.left-stageBox.left+svgBox.width/2;
+ const centerY=svgBox.top-stageBox.top+svgBox.height*.54;
+ for(let i=0;i<7;i++){
+  const h=document.createElement('span');h.className='heart';h.textContent=i%2?'♡':'♥';h.setAttribute('aria-hidden','true');
+  h.style.left=(centerX+(i-3)*6)+'px';h.style.top=(centerY+(i%2)*9)+'px';
+  h.style.fontSize=(13+(i%3)*4)+'px';
+  h.style.setProperty('--dx',((i-3)*23)+'px');h.style.setProperty('--dy',(-64-(i%3)*20)+'px');h.style.setProperty('--turn',((i-3)*10)+'deg');
+  stage.appendChild(h);setTimeout(()=>h.remove(),850);
+ }
+ timer=setTimeout(()=>{
+  stage.classList.remove('reaction');
+  lineIndex=(lineIndex+1)%lines.length; showLine(); scheduleLine();
+ },950);
+}
+showLine(); scheduleLine();
+mercy.addEventListener('click',poke);
+mercy.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}});
+document.getElementById('poke').addEventListener('click',poke);
+let lastHeight=0;const root=document.getElementById('plugin-root');
+new ResizeObserver(()=>{const height=Math.ceil(root.getBoundingClientRect().height);if(height&&height!==lastHeight){lastHeight=height;parent.postMessage({pluginMessage:{type:'resize',height}},'*')}}).observe(root);
+</script></body></html>
